@@ -1,0 +1,27 @@
+app = "your-app-name-here" # استبدل باسم فريد
+
+kill_signal = "SIGINT"
+kill_timeout = 5
+processes = []
+
+[env]
+  PORT = "8080"
+
+[build]
+  builder = "paketobuildpacks/builder:base"
+
+[[services]]
+  http_checks = []
+  internal_port = 8080
+  protocol = "tcp"
+  script_checks = []
+  [services.ports]
+    port = 80
+    handlers = ["http"]
+    [services.ports.tls]
+      alpn = ["h2", "http/1.1"]
+  [services.ports.http]
+    hsts = "max-age=31536000"
+  [services.tcp_checks]
+    interval = 10000
+    timeout = 2000
